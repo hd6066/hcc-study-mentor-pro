@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HCC STUDY MENTOR PRO</string>
+    <string name="title_activity_main">HCC STUDY MENTOR PRO</string>
+    <string name="package_name">com.hcc.studymentor</string>
+    <string name="custom_url_scheme">com.hcc.studymentor</string>
+</resources>

@@ -1,0 +1,5 @@
+cd ~/hcc-study-mentor-pro
+unzip -o ~/storage/downloads/study-phase-1.zip
+rm -f src/App.css
+npm pkg set scripts.typecheck="tsc -b" scripts.test="vitest run" scripts.format="prettier --write src"
+npm run typecheck && npm run lint && npm run test && npm run build
