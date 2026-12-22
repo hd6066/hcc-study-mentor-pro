@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { router } from './app/router'
 import { ErrorBoundary } from './components/common/ErrorBoundary'
 import { UpdateBanner } from './components/common/UpdateBanner'
+import { AuthGate } from './features/auth/AuthGate'
 import { useUpdate } from './services/update/store'
 
 const queryClient = new QueryClient()
@@ -18,7 +19,9 @@ export function App() {
         <div className="flex h-full flex-col">
           <UpdateBanner />
           <div className="min-h-0 flex-1">
-            <RouterProvider router={router} />
+            <AuthGate>
+              <RouterProvider router={router} />
+            </AuthGate>
           </div>
         </div>
       </QueryClientProvider>

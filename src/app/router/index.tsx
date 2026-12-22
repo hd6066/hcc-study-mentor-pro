@@ -5,7 +5,10 @@ import Dashboard from '../../pages/Dashboard'
 import More from '../../pages/More'
 import ModulePage from '../../pages/ModulePage'
 import NotFound from '../../pages/NotFound'
+import Profile from '../../pages/Profile'
 import Settings from '../../pages/Settings'
+
+const custom = ['/', '/settings', '/profile']
 
 // Hash routing keeps deep links working inside the Capacitor Android WebView.
 export const router = createHashRouter([
@@ -16,8 +19,9 @@ export const router = createHashRouter([
       { index: true, element: <Dashboard /> },
       { path: 'more', element: <More /> },
       { path: 'settings', element: <Settings /> },
+      { path: 'profile', element: <Profile /> },
       ...navItems
-        .filter((i) => i.path !== '/' && i.path !== '/settings')
+        .filter((i) => !custom.includes(i.path))
         .map((item) => ({ path: item.path.slice(1), element: <ModulePage item={item} /> })),
       { path: '*', element: <NotFound /> },
     ],
