@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { getTree, listCommon, listExams, listVersions } from './api'
+import { getTree, listAppearances, listAreaUnits, listExams, listVersions } from './api'
 
 export const useExams = () => useQuery({ queryKey: ['syllabus', 'exams'], queryFn: listExams })
 
@@ -9,8 +9,14 @@ export const useVersions = (examId?: string) =>
 export const useTree = (versionId?: string) =>
   useQuery({ queryKey: ['syllabus', 'tree', versionId], queryFn: () => getTree(versionId!), enabled: !!versionId })
 
-export const useCommon = (key: string | null, topicId: string) =>
-  useQuery({ queryKey: ['syllabus', 'common', key, topicId], queryFn: () => listCommon(key!, topicId), enabled: !!key })
+export const useAppearances = (topicId: string, commonKey: string | null, areaKeys: string[], unitId: string, enabled: boolean) =>
+  useQuery({
+    queryKey: ['syllabus', 'appearances', topicId, commonKey, areaKeys.join(',')],
+    queryFn: () => listAppearances(topicId, commonKey, areaKeys, unitId),
+    enabled,
+  })
+
+export const useAreaUnits = () => useQuery({ queryKey: ['syllabus', 'areaUnits'], queryFn: listAreaUnits })
 
 export function useRefresh() {
   const qc = useQueryClient()

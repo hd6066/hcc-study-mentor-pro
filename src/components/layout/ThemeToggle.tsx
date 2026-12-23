@@ -1,21 +1,24 @@
 import { Monitor, Moon, Sun } from 'lucide-react'
 import { useTheme } from '../../app/providers/theme'
 import type { ThemeMode } from '../../app/providers/theme'
+import { useT } from '../../i18n/store'
+import type { Key } from '../../i18n/strings'
 
-const options = [
-  { mode: 'light', label: 'Light theme', icon: Sun },
-  { mode: 'system', label: 'System theme', icon: Monitor },
-  { mode: 'dark', label: 'Dark theme', icon: Moon },
-] as const satisfies readonly { mode: ThemeMode; label: string; icon: typeof Sun }[]
+const options: { mode: ThemeMode; label: Key; icon: typeof Sun }[] = [
+  { mode: 'light', label: 'theme.light', icon: Sun },
+  { mode: 'system', label: 'theme.system', icon: Monitor },
+  { mode: 'dark', label: 'theme.dark', icon: Moon },
+]
 
 export function ThemeToggle() {
   const { mode, setMode } = useTheme()
+  const t = useT()
   return (
-    <div role="group" aria-label="Theme" className="flex rounded-xl border border-border bg-surface p-1">
+    <div role="group" aria-label={t('theme.label')} className="flex rounded-xl border border-border bg-surface p-1">
       {options.map(({ mode: m, label, icon: Icon }) => (
         <button
           key={m}
-          aria-label={label}
+          aria-label={t(label)}
           aria-pressed={mode === m}
           onClick={() => setMode(m)}
           className={`grid size-9 place-items-center rounded-lg ${

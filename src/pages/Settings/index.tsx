@@ -2,44 +2,47 @@ import { Capacitor } from '@capacitor/core'
 import { Card } from '../../components/common/Card'
 import { Button } from '../../components/common/Button'
 import { ProgressBar } from '../../components/common/ProgressBar'
+import { LanguageToggle } from '../../components/layout/LanguageToggle'
 import { ThemeToggle } from '../../components/layout/ThemeToggle'
+import { useT } from '../../i18n/store'
 import { useUpdate } from '../../services/update/store'
 
 function UpdateCard() {
   const { status, info, currentVersion, percent, message, check, install } = useUpdate()
+  const t = useT()
   const native = Capacitor.isNativePlatform()
   const busy = status === 'checking' || status === 'downloading'
   return (
     <Card>
-      <h2 className="font-semibold">App updates</h2>
+      <h2 className="font-semibold">{t('upd.title')}</h2>
       {!native ? (
-        <p className="mt-2 text-sm text-muted">In-app updates are available in the Android app.</p>
+        <p className="mt-2 text-sm text-muted">{t('upd.webOnly')}</p>
       ) : (
         <div className="mt-2 space-y-3 text-sm">
-          {currentVersion && <p className="text-muted">Installed version {currentVersion}</p>}
-          {status === 'uptodate' && <p>You have the latest version.</p>}
+          {currentVersion && <p className="text-muted">{t('upd.installed', { v: currentVersion })}</p>}
+          {status === 'uptodate' && <p>{t('upd.latest')}</p>}
           {status === 'available' && info && (
             <>
-              <p>Version {info.versionName} is ready.</p>
+              <p>{t('upd.ready', { v: info.versionName })}</p>
               {info.notes && <p className="whitespace-pre-line text-muted">{info.notes}</p>}
-              <Button onClick={() => void install()}>Download and install</Button>
+              <Button onClick={() => void install()}>{t('upd.install')}</Button>
             </>
           )}
           {status === 'permission' && (
             <>
-              <p>Allow HCC Study to install updates in the settings screen that opened, then come back.</p>
-              <Button onClick={() => void install()}>Continue</Button>
+              <p>{t('upd.allow')}</p>
+              <Button onClick={() => void install()}>{t('upd.continue')}</Button>
             </>
           )}
           {status === 'downloading' && (
             <>
-              <p>Downloading update… {percent}%</p>
-              <ProgressBar value={percent} label="Update download" />
+              <p>{t('upd.downloading', { p: percent })}</p>
+              <ProgressBar value={percent} label={t('upd.title')} />
             </>
           )}
           {status === 'error' && <p role="alert" className="text-danger">{message}</p>}
           <Button variant="ghost" disabled={busy} onClick={() => void check(false)}>
-            {status === 'checking' ? 'Checking…' : 'Check for updates'}
+            {status === 'checking' ? t('upd.checking') : t('upd.check')}
           </Button>
         </div>
       )}
@@ -48,11 +51,16 @@ function UpdateCard() {
 }
 
 export default function Settings() {
+  const t = useT()
   return (
     <div className="mx-auto max-w-3xl space-y-4">
-      <h1 className="text-2xl font-bold">Settings</h1>
+      <h1 className="text-2xl font-bold">{t('nav.settings')}</h1>
       <Card>
-        <h2 className="mb-3 font-semibold">Theme</h2>
+        <h2 className="mb-3 font-semibold">{t('lang.label')}</h2>
+        <LanguageToggle />
+      </Card>
+      <Card>
+        <h2 className="mb-3 font-semibold">{t('theme.label')}</h2>
         <ThemeToggle />
       </Card>
       <UpdateCard />

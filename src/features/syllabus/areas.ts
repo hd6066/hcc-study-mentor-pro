@@ -1,0 +1,26 @@
+// Subject areas shared between syllabi: [English, Hindi]
+export const AREAS: Record<string, [string, string]> = {
+  'advanced-calculus': ['Advanced calculus', 'उच्च कलन'], 'calculus-school': ['Calculus (school level)', 'कलन (विद्यालय स्तर)'],
+  'geometry-2d': ['2-D coordinate geometry', 'द्विविमीय ज्यामिति'], 'geometry-3d': ['3-D geometry', 'त्रिविमीय ज्यामिति'],
+  'vector-calculus': ['Vector calculus', 'सदिश कलन'], 'vector-algebra': ['Vector algebra', 'सदिश बीजगणित'],
+  ode: ['Ordinary differential equations', 'साधारण अवकल समीकरण'], pde: ['Partial differential equations', 'आंशिक अवकल समीकरण'],
+  mechanics: ['Mechanics', 'यांत्रिकी'], 'abstract-algebra': ['Abstract algebra', 'अमूर्त बीजगणित'], 'linear-algebra': ['Linear algebra', 'रैखिक बीजगणित'],
+  'complex-analysis': ['Complex analysis', 'सम्मिश्र विश्लेषण'], 'real-analysis': ['Real analysis', 'वास्तविक विश्लेषण'],
+  'metric-spaces-topology': ['Metric spaces and topology', 'दूरीक समष्टि एवं सांस्थिति'], 'numerical-analysis': ['Numerical analysis', 'संख्यात्मक विश्लेषण'],
+  'optimization-or': ['Optimization / operations research', 'इष्टतमीकरण / संक्रियात्मक अनुसंधान'], 'statistics-probability': ['Statistics and probability', 'सांख्यिकी एवं प्रायिकता'],
+  'integral-transforms': ['Integral transforms', 'समाकल रूपांतरण'], 'special-functions': ['Special functions', 'विशिष्ट फलन'],
+  'differential-geometry': ['Differential geometry', 'अवकल ज्यामिति'], tensors: ['Tensors', 'टेन्सर'],
+  'calculus-of-variations': ['Calculus of variations', 'विचरण कलन'], 'integral-equations': ['Integral equations', 'समाकल समीकरण'],
+  trigonometry: ['Trigonometry', 'त्रिकोणमिति'], 'sets-relations-functions': ['Sets, relations and functions', 'समुच्चय, संबंध एवं फलन'],
+  'algebra-school': ['Algebra (school level)', 'बीजगणित (विद्यालय स्तर)'], 'matrices-determinants': ['Matrices and determinants', 'आव्यूह एवं सारणिक'],
+  'number-systems': ['Number systems', 'संख्या पद्धति'], 'geometry-school': ['Geometry (school level)', 'ज्यामिति (विद्यालय स्तर)'], mensuration: ['Mensuration', 'क्षेत्रमिति'],
+  'teaching-methods': ['Teaching methods / pedagogy', 'शिक्षण विधियाँ / शिक्षण-शास्त्र'], 'ict-teaching': ['ICT in teaching', 'शिक्षण में ICT'],
+  'rajasthan-history-culture': ['Rajasthan history and culture', 'राजस्थान का इतिहास एवं संस्कृति'], 'rajasthan-geography': ['Rajasthan geography', 'राजस्थान का भूगोल'],
+  'rajasthan-polity': ['Rajasthan polity and administration', 'राजस्थान की राजव्यवस्था एवं प्रशासन'], 'rajasthan-economy': ['Rajasthan economy', 'राजस्थान की अर्थव्यवस्था'],
+  'current-affairs': ['Current affairs', 'सम-सामयिकी'], 'indian-national-movement': ['Indian history and national movement', 'भारतीय इतिहास एवं राष्ट्रीय आन्दोलन'],
+  'indian-polity': ['Indian polity and constitution', 'भारतीय राजव्यवस्था एवं संविधान'], 'indian-economy': ['Indian economy', 'भारतीय अर्थव्यवस्था'],
+  'educational-psychology': ['Educational psychology', 'शैक्षिक मनोविज्ञान'], 'educational-management': ['Educational management', 'शैक्षिक प्रबंधन'],
+  'education-scenario-nep-rte': ['Educational scenario, NEP 2020 and RTE', 'शैक्षिक परिदृश्य, NEP 2020 एवं RTE'], 'general-science': ['General science', 'सामान्य विज्ञान'],
+  'mental-ability': ['Mental ability', 'मानसिक योग्यता'], 'world-india-gk': ['World and India general knowledge', 'विश्व एवं भारत का सामान्य ज्ञान'],
+}
+export const areaName = (key: string, lang: 'en' | 'hi') => (AREAS[key] ? AREAS[key][lang === 'hi' ? 1 : 0] : key)

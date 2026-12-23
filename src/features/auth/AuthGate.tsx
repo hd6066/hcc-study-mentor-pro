@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { envResult } from '../../lib/env'
 import { Card } from '../../components/common/Card'
 import { Skeleton } from '../../components/common/Skeleton'
+import { useT } from '../../i18n/store'
 import AuthPage from '../../pages/Auth'
 import { useAuth } from './authStore'
 
@@ -10,6 +11,7 @@ const env = envResult()
 
 export function AuthGate({ children }: { children: ReactNode }) {
   const { session, ready, init } = useAuth()
+  const t = useT()
   useEffect(() => {
     if (env.ok) init()
   }, [init])
@@ -18,8 +20,8 @@ export function AuthGate({ children }: { children: ReactNode }) {
     return (
       <main className="grid min-h-full place-items-center p-4">
         <Card className="max-w-sm">
-          <h1 className="text-lg font-semibold">App is not configured</h1>
-          <p role="alert" className="mt-2 text-sm text-muted">{env.message}. This build is missing its Supabase settings.</p>
+          <h1 className="text-lg font-semibold">{t('cfg.title')}</h1>
+          <p role="alert" className="mt-2 text-sm text-muted">{env.message}. {t('cfg.desc')}</p>
         </Card>
       </main>
     )

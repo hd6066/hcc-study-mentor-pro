@@ -1,11 +1,11 @@
 import { z } from 'zod'
+import type { Key } from '../../i18n/strings'
 
-const schema = z.object({
-  email: z.email('Enter a valid email address'),
-  password: z.string().min(8, 'Password must be at least 8 characters'),
-})
+const schema = z.object({ email: z.email(), password: z.string().min(8) })
 
-export function validateCredentials(email: string, password: string): string | null {
+/** Returns a translation key for the first problem, or null when the input is valid. */
+export function validateCredentials(email: string, password: string): Key | null {
   const r = schema.safeParse({ email: email.trim(), password })
-  return r.success ? null : (r.error.issues[0]?.message ?? 'Invalid input')
+  if (r.success) return null
+  return r.error.issues[0]?.path[0] === 'email' ? 'auth.invalidEmail' : 'auth.shortPassword'
 }

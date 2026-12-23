@@ -5,26 +5,25 @@ import {
 import type { LucideIcon } from 'lucide-react'
 
 export interface NavItem {
+  id: 'home' | 'syllabus' | 'planner' | 'analytics' | 'tracker' | 'revision' | 'tests' | 'mistakes' | 'mentor' | 'vault' | 'reports' | 'profile' | 'settings'
   path: string
-  label: string
   icon: LucideIcon
-  description: string
   /** Shown in the mobile bottom bar; others live under "More". */
   primary: boolean
 }
 
 export const navItems: NavItem[] = [
-  { path: '/', label: 'Home', icon: Home, description: "Today's study, progress and pending work.", primary: true },
-  { path: '/syllabus', label: 'Syllabus', icon: BookOpen, description: 'Exam, paper, unit, topic and subtopic progress.', primary: true },
-  { path: '/planner', label: 'Planner', icon: CalendarDays, description: 'Daily and weekly study plan with reasons.', primary: true },
-  { path: '/analytics', label: 'Analytics', icon: BarChart3, description: 'Study hours, accuracy and topic mastery.', primary: true },
-  { path: '/tracker', label: 'Study tracker', icon: Timer, description: 'Timed study sessions and focus history.', primary: false },
-  { path: '/revision', label: 'Revision', icon: RefreshCw, description: 'Revision queue and revision history per topic.', primary: false },
-  { path: '/tests', label: 'Practice tests', icon: ClipboardCheck, description: 'PYQ, topic tests and mock test records.', primary: false },
-  { path: '/mistakes', label: 'Mistake notebook', icon: NotebookPen, description: 'Questions you got wrong and why.', primary: false },
-  { path: '/mentor', label: 'AI mentor', icon: Brain, description: 'Recommendations based on your own records.', primary: false },
-  { path: '/vault', label: 'Study vault', icon: FolderOpen, description: 'PDFs, notes, links and videos by topic.', primary: false },
-  { path: '/reports', label: 'Reports', icon: FileText, description: 'Daily and weekly preparation reports.', primary: false },
-  { path: '/profile', label: 'Profile', icon: User, description: 'Your account and exam profiles.', primary: false },
-  { path: '/settings', label: 'Settings', icon: Settings, description: 'Theme, study hours and data options.', primary: false },
+  { id: 'home', path: '/', icon: Home, primary: true },
+  { id: 'syllabus', path: '/syllabus', icon: BookOpen, primary: true },
+  { id: 'planner', path: '/planner', icon: CalendarDays, primary: true },
+  { id: 'analytics', path: '/analytics', icon: BarChart3, primary: true },
+  { id: 'tracker', path: '/tracker', icon: Timer, primary: false },
+  { id: 'revision', path: '/revision', icon: RefreshCw, primary: false },
+  { id: 'tests', path: '/tests', icon: ClipboardCheck, primary: false },
+  { id: 'mistakes', path: '/mistakes', icon: NotebookPen, primary: false },
+  { id: 'mentor', path: '/mentor', icon: Brain, primary: false },
+  { id: 'vault', path: '/vault', icon: FolderOpen, primary: false },
+  { id: 'reports', path: '/reports', icon: FileText, primary: false },
+  { id: 'profile', path: '/profile', icon: User, primary: false },
+  { id: 'settings', path: '/settings', icon: Settings, primary: false },
 ]

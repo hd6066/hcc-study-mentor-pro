@@ -1,14 +1,16 @@
 import { Link } from 'react-router-dom'
 import { Compass } from 'lucide-react'
 import { EmptyState } from '../components/common/EmptyState'
+import { useT } from '../i18n/store'
 
 export default function NotFound() {
+  const t = useT()
   return (
     <EmptyState
       icon={Compass}
-      title="This page does not exist"
-      description="The link may be old or mistyped."
-      action={<Link to="/" className="text-sm font-medium text-primary">Back to Home</Link>}
+      title={t('nf.title')}
+      description={t('nf.desc')}
+      action={<Link to="/" className="text-sm font-medium text-primary">{t('nf.back')}</Link>}
     />
   )
 }
