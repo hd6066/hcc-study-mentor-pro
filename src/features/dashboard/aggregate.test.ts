@@ -6,7 +6,7 @@ import type { Status } from '../syllabus/types'
 const now = new Date(2026, 11, 24, 15, 0) // 24 Dec 2026, local time
 const topic = (id: string, status: Status, over: { current?: boolean; exam?: string; confidence?: number | null; paper?: string } = {}): TopicRow => ({
   id, title: id, title_hi: null, status, confidence: over.confidence ?? null,
-  syllabus_units: { syllabus_papers: { id: over.paper ?? 'p1', title: 'Paper I', title_hi: null, position: 0,
+  syllabus_units: { title: 'Unit', title_hi: null, syllabus_papers: { id: over.paper ?? 'p1', title: 'Paper I', title_hi: null, position: 0,
     syllabus_versions: { id: 'v', is_current: over.current ?? true, label: 'L', exam_profiles: { id: over.exam ?? 'e1', name: 'Exam', name_hi: null } } } },
 })
 const session = (id: string, iso: string, seconds: number | null, source: 'timer' | 'manual' = 'timer'): SessionRow => ({ id, started_at: iso, duration_seconds: seconds, source, syllabus_topics: null })

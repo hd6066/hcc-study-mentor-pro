@@ -10,6 +10,7 @@ export interface TopicRow extends Name {
   status: Status
   confidence: number | null
   syllabus_units: {
+    title: string; title_hi: string | null
     syllabus_papers: {
       id: string; title: string; title_hi: string | null; position: number
       syllabus_versions: { id: string; is_current: boolean; label: string; exam_profiles: { id: string; name: string; name_hi: string | null } }

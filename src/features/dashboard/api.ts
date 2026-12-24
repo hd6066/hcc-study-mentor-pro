@@ -23,6 +23,13 @@ async function rows<T>(p: PromiseLike<{ data: unknown; error: unknown }>): Promi
 
 const NAME = 'title,title_hi'
 
+export const fetchTopicRows = () =>
+  pageAll<TopicRow>((f, t) =>
+    db().from('syllabus_topics')
+      .select(`id,${NAME},status,confidence,syllabus_units(${NAME},syllabus_papers(id,title,title_hi,position,syllabus_versions(id,is_current,label,exam_profiles(id,name,name_hi))))`)
+      .order('id').range(f, t),
+  )
+
 export interface DashboardData {
   topics: TopicRow[]
   sessions: SessionRow[]
@@ -37,11 +44,7 @@ export interface DashboardData {
 export async function loadDashboard(): Promise<DashboardData> {
   const since = subDays(new Date(), 30).toISOString()
   const today = format(new Date(), 'yyyy-MM-dd')
-  const topics = await pageAll<TopicRow>((f, t) =>
-    db().from('syllabus_topics')
-      .select(`id,${NAME},status,confidence,syllabus_units(syllabus_papers(id,title,title_hi,position,syllabus_versions(id,is_current,label,exam_profiles(id,name,name_hi))))`)
-      .order('id').range(f, t),
-  )
+  const topics = await fetchTopicRows()
   const [sessions, tasks, revisions, attempts, settings] = await Promise.allSettled([
     rows<SessionRow>(db().from('study_sessions').select(`id,started_at,duration_seconds,source,syllabus_topics(${NAME})`).gte('started_at', since).order('started_at', { ascending: false }).limit(1000)),
     rows<TaskRow>(db().from('study_tasks').select(`id,planned_for,planned_minutes,task_type,reason,syllabus_topics(${NAME})`).eq('status', 'pending').gte('planned_for', today).order('planned_for').limit(5)),

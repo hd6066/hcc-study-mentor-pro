@@ -1,7 +1,10 @@
+import { useEffect } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { Menu } from 'lucide-react'
 import { navItems } from '../../app/nav'
 import { useT } from '../../i18n/store'
+import { ActiveSessionBar } from '../../features/tracker/ActiveSessionBar'
+import { initTracker } from '../../features/tracker/store'
 import { ErrorBoundary } from '../common/ErrorBoundary'
 import { LanguageToggle } from './LanguageToggle'
 import { ThemeToggle } from './ThemeToggle'
@@ -18,6 +21,7 @@ const tab = ({ isActive }: { isActive: boolean }) =>
 
 export function AppShell() {
   const t = useT()
+  useEffect(() => { initTracker() }, [])
   const primary = navItems.filter((i) => i.primary)
   return (
     <div className="flex h-full">
@@ -41,6 +45,7 @@ export function AppShell() {
             <ThemeToggle />
           </div>
         </header>
+        <ActiveSessionBar />
         <main className="flex-1 overflow-y-auto p-4 pb-24 md:p-8 md:pb-8">
           <ErrorBoundary>
             <Outlet />
