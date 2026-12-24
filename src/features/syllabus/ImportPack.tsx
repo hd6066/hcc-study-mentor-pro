@@ -12,7 +12,7 @@ export function ImportPack({ onClose }: { onClose: () => void }) {
   const t = useT()
   const lang = useI18n((s) => s.lang)
   const refresh = useRefresh()
-  const [selected, setSelected] = useState<Set<string>>(() => new Set(PACK.filter((e) => e.code !== 'RPSC-SR-TEACHER-SCI').map((e) => e.code)))
+  const [selected, setSelected] = useState<Set<string>>(() => new Set(PACK.map((e) => e.code)))
   const [open, setOpen] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<string | null>(null)

@@ -15,4 +15,9 @@ describe('i18n', () => {
     expect(pick('hi', 'Calculus', null)).toBe('Calculus')
     expect(pick('en', 'Calculus', 'कलन')).toBe('Calculus')
   })
+  it('uses the app translation for topics, but your own edit wins', () => {
+    expect(pick('hi', 'Curvature')).toBe('वक्रता')
+    expect(pick('hi', 'Curvature', 'मेरा नाम')).toBe('मेरा नाम')
+    expect(pick('en', 'Curvature')).toBe('Curvature')
+  })
 })

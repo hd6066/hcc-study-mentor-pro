@@ -4,7 +4,7 @@ import type { Appearance } from './api'
 
 function Line({ a, lang }: { a: Appearance; lang: 'en' | 'hi' }) {
   const parts = [pick(lang, a.exam, a.examHi), pick(lang, a.paper, a.paperHi), pick(lang, a.unit, a.unitHi)]
-  return <li className="text-xs">{parts.join(' · ')}{a.topic ? ` — ${a.topic}` : ''}</li>
+  return <li className="text-xs">{parts.join(' · ')}{a.topic ? ` — ${pick(lang, a.topic)}` : ''}</li>
 }
 
 /** Shows which other syllabi contain this topic or its subject area. Reused by the study-session screen. */

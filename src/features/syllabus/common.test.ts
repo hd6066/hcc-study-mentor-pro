@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { groupByArea } from './CommonView'
+import { pick } from '../../i18n/store'
 import { PACK, packCounts } from './pack'
 import type { AreaUnit } from './api'
 
@@ -15,7 +16,7 @@ describe('common areas', () => {
 })
 
 describe('syllabus pack', () => {
-  it('has the five exams, each with papers, units and topics', () => {
+  it('has the six exams, each with papers, units and topics', () => {
     expect(PACK.map((e) => e.code)).toContain('RPSC-AP-MATH')
     for (const e of PACK) {
       const c = packCounts(e)
@@ -29,5 +30,12 @@ describe('syllabus pack', () => {
       expect(un.title.trim()).not.toBe('')
       for (const tp of un.topics) expect(tp.title.trim().length).toBeGreaterThan(1)
     }
+  })
+  it('has a Hindi name for every topic that is not just a symbol (M/M/C, Fe, Ca)', () => {
+    const devanagari = /[\u0900-\u097f]/
+    const missing: string[] = []
+    for (const e of PACK) for (const p of e.papers) for (const un of p.units) for (const tp of un.topics)
+      if (!devanagari.test(pick('hi', tp.title)) && /[A-Za-z]{3,}/.test(pick('hi', tp.title))) missing.push(tp.title)
+    expect(missing).toEqual([])
   })
 })

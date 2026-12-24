@@ -1,5 +1,8 @@
 import { create } from 'zustand'
+import topicHi from '../data/topicHi.json'
 import { en, hi } from './strings'
+
+const TOPIC_HI = topicHi as Record<string, string>
 import type { Key } from './strings'
 
 export type Lang = 'en' | 'hi'
@@ -44,7 +47,10 @@ export function useT() {
   return (key: Key, vars?: Record<string, string | number>) => translate(lang, key, vars)
 }
 
-/** Shows the Hindi name when Hindi is selected and one exists; otherwise the PDF wording. */
+/**
+ * Hindi mode: your own Hindi edit first, then the app's Hindi translation, then the original wording.
+ * English mode always shows the original wording.
+ */
 export function pick(lang: Lang, english: string, hindi?: string | null): string {
-  return lang === 'hi' && hindi ? hindi : english
+  return lang === 'hi' ? (hindi || TOPIC_HI[english] || english) : english
 }
