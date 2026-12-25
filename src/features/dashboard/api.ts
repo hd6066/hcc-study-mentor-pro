@@ -26,7 +26,7 @@ const NAME = 'title,title_hi'
 export const fetchTopicRows = () =>
   pageAll<TopicRow>((f, t) =>
     db().from('syllabus_topics')
-      .select(`id,${NAME},status,confidence,syllabus_units(${NAME},syllabus_papers(id,title,title_hi,position,syllabus_versions(id,is_current,label,exam_profiles(id,name,name_hi))))`)
+      .select(`id,${NAME},status,confidence,position,planned_minutes,common_key,syllabus_units(${NAME},position,syllabus_papers(id,title,title_hi,position,syllabus_versions(id,is_current,label,exam_profiles(id,name,name_hi))))`)
       .order('id').range(f, t),
   )
 

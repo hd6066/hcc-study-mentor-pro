@@ -10,6 +10,7 @@ import {
   attemptAccuracy, consistency, dueRevisions, examProgress, pendingTopics, todaySummary, weakTopics, weeklyMinutes,
 } from '../../features/dashboard/aggregate'
 import { useDashboard } from '../../features/dashboard/hooks'
+import { renderReason } from '../../features/planner/reasons'
 import { friendlyError } from '../../features/syllabus/api'
 import { pick, useI18n, useT } from '../../i18n/store'
 import type { Key } from '../../i18n/strings'
@@ -179,7 +180,7 @@ export default function Dashboard() {
               {d.tasks.map((k) => (
                 <li key={k.id} className="text-sm">
                   {nameOf(k.syllabus_topics) || k.task_type}
-                  <span className="block text-xs text-muted">{k.planned_for} · {t('dash.minutes', { m: k.planned_minutes })}{k.reason ? ` · ${k.reason}` : ''}</span>
+                  <span className="block text-xs text-muted">{k.planned_for} · {t('dash.minutes', { m: k.planned_minutes })}{k.reason ? ` · ${renderReason(k.reason, t)}` : ''}</span>
                 </li>
               ))}
             </ul>
