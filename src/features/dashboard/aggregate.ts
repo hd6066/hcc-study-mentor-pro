@@ -103,14 +103,6 @@ export function consistency(sessions: SessionRow[], now: Date, days = 14) {
   return { studiedDays: set.size, of: days }
 }
 
-/** The latest revision record of each topic decides whether it is due. Opening a topic never counts. */
-export function dueRevisions(records: RevisionRow[], now: Date) {
-  const today = format(now, 'yyyy-MM-dd')
-  const latest = new Map<string, RevisionRow>()
-  for (const r of [...records].sort((a, b) => b.revised_at.localeCompare(a.revised_at))) if (!latest.has(r.topic_id)) latest.set(r.topic_id, r)
-  return [...latest.values()].filter((r) => r.next_due_on !== null && r.next_due_on <= today)
-}
-
 export function attemptAccuracy(a: AttemptRow): number | null {
   const attempted = (a.correct ?? 0) + (a.incorrect ?? 0)
   return a.correct === null || attempted === 0 ? null : Math.round(((a.correct ?? 0) / attempted) * 100)

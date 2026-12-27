@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { attemptAccuracy, consistency, dueRevisions, examProgress, pendingTopics, todaySummary, weakTopics, weeklyMinutes } from './aggregate'
+import { attemptAccuracy, consistency, examProgress, pendingTopics, todaySummary, weakTopics, weeklyMinutes } from './aggregate'
 import type { SessionRow, TopicRow } from './aggregate'
 import type { Status } from '../syllabus/types'
 
@@ -58,15 +58,7 @@ describe('study time', () => {
   })
 })
 
-describe('revisions and tests', () => {
-  it('uses the latest record of each topic to decide what is due', () => {
-    const due = dueRevisions([
-      { topic_id: 't1', revised_at: '2026-12-01T00:00:00Z', next_due_on: '2026-12-02', syllabus_topics: null },
-      { topic_id: 't1', revised_at: '2026-12-20T00:00:00Z', next_due_on: '2026-12-30', syllabus_topics: null },
-      { topic_id: 't2', revised_at: '2026-12-10T00:00:00Z', next_due_on: '2026-12-24', syllabus_topics: null },
-    ], now)
-    expect(due.map((r) => r.topic_id)).toEqual(['t2'])
-  })
+describe('tests', () => {
   it('computes accuracy only when questions were attempted', () => {
     const a = (c: number | null, i: number | null) => ({ id: 'x', created_at: '', correct: c, incorrect: i, skipped: 0, tests: null })
     expect(attemptAccuracy(a(30, 10))).toBe(75)

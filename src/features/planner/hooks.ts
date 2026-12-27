@@ -12,7 +12,7 @@ export const weekAvailability = (s: PlannerData['settings']): number[] => s.avai
 export const minutesOn = (s: PlannerData['settings'], d: Date) => weekAvailability(s)[(getDay(d) + 6) % 7] ?? 0
 
 export function useInputs(data: PlannerData | undefined, today: Date) {
-  return useMemo(() => (data ? buildInputs({ rows: data.rows, exams: data.exams, revisions: data.revisions, sessions: data.sessions, missed: data.missed, today }) : null), [data, today])
+  return useMemo(() => (data ? buildInputs({ rows: data.rows, exams: data.exams, revisions: data.revisions, studies: data.studies, intervals: data.settings.intervals, sessions: data.sessions, missed: data.missed, today }) : null), [data, today])
 }
 
 export const dayKey = (d: Date) => format(d, 'yyyy-MM-dd')

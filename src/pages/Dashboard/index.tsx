@@ -7,10 +7,11 @@ import { EmptyState } from '../../components/common/EmptyState'
 import { ProgressBar } from '../../components/common/ProgressBar'
 import { Skeleton } from '../../components/common/Skeleton'
 import {
-  attemptAccuracy, consistency, dueRevisions, examProgress, pendingTopics, todaySummary, weakTopics, weeklyMinutes,
+  attemptAccuracy, consistency, examProgress, pendingTopics, todaySummary, weakTopics, weeklyMinutes,
 } from '../../features/dashboard/aggregate'
 import { useDashboard } from '../../features/dashboard/hooks'
 import { renderReason } from '../../features/planner/reasons'
+import { dueTopics } from '../../features/revision/schedule'
 import { friendlyError } from '../../features/syllabus/api'
 import { pick, useI18n, useT } from '../../i18n/store'
 import type { Key } from '../../i18n/strings'
@@ -40,7 +41,7 @@ export default function Dashboard() {
     if (!d) return null
     return {
       exams: examProgress(d.topics), weak: weakTopics(d.topics), pending: pendingTopics(d.topics), today: todaySummary(d.sessions, now),
-      week: weeklyMinutes(d.sessions, now), streak: consistency(d.sessions, now), due: dueRevisions(d.revisions, now),
+      week: weeklyMinutes(d.sessions, now), streak: consistency(d.sessions, now), due: dueTopics({ sessions: d.studies, records: d.revisions, intervals: d.revisionIntervals, today: now }),
       accuracy: d.attempts.map((a) => ({ label: new Date(a.created_at).toLocaleDateString(lang === 'hi' ? 'hi-IN' : 'en-IN', { day: 'numeric', month: 'short' }), value: attemptAccuracy(a) })).filter((p): p is { label: string; value: number } => p.value !== null),
     }
   }, [d, now, lang])
@@ -120,9 +121,9 @@ export default function Dashboard() {
         </Card>
         <Card>
           <Title icon={RefreshCw}>{t('dash.revisionDue')}</Title>
-          {d.revisions.length === 0 ? <p className="mt-2 text-sm text-muted">{t('dash.revisionNone')}</p> : (
+          {view.due.scheduled === 0 ? <p className="mt-2 text-sm text-muted">{t('dash.revisionNone')}</p> : (
             <>
-              <p className="mt-2 text-lg font-semibold">{view.due.length}</p>
+              <p className="mt-2 text-lg font-semibold">{view.due.due.size}</p>
               <p className="text-xs text-muted">{t('dash.revisionLine')}</p>
             </>
           )}

@@ -1,13 +1,14 @@
 import { addDays, differenceInCalendarDays, parseISO } from 'date-fns'
-import { dueRevisions } from '../dashboard/aggregate'
 import type { RevisionRow, TopicRow } from '../dashboard/aggregate'
+import { dueTopics } from '../revision/schedule'
+import type { Study } from '../revision/schedule'
 import type { ExamInfo, PlanTopic } from './engine'
 
 export interface ExamMeta { id: string; name: string; name_hi: string | null; exam_date: string | null; priority: number }
 const DEFAULT_MINUTES = 45
 
 export function buildInputs(a: {
-  rows: TopicRow[]; exams: ExamMeta[]; revisions: RevisionRow[]
+  rows: TopicRow[]; exams: ExamMeta[]; revisions: RevisionRow[]; studies: Study[]; intervals: number[]
   sessions: { topic_id: string | null; started_at: string }[]; missed: { topic_id: string | null }[]; today: Date
 }) {
   const current = a.rows
@@ -19,7 +20,7 @@ export function buildInputs(a: {
   const examOf = (r: TopicRow) => r.syllabus_units.syllabus_papers.syllabus_versions.exam_profiles.id
   const keyExams = new Map<string, Set<string>>()
   for (const r of current) if (r.common_key) keyExams.set(r.common_key, (keyExams.get(r.common_key) ?? new Set()).add(examOf(r)))
-  const overdue = new Map(dueRevisions(a.revisions, a.today).map((r) => [r.topic_id, Math.max(0, differenceInCalendarDays(a.today, parseISO(r.next_due_on!)))]))
+  const overdue = dueTopics({ sessions: a.studies, records: a.revisions, intervals: a.intervals, today: a.today }).due
   const lastStudied = new Map<string, number>()
   for (const s of a.sessions) if (s.topic_id) lastStudied.set(s.topic_id, Math.max(lastStudied.get(s.topic_id) ?? 0, parseISO(s.started_at).getTime()))
   const missed = new Map<string, number>()

@@ -1,6 +1,8 @@
 import { format, subDays, addDays } from 'date-fns'
 import { getSupabase } from '../../lib/supabase'
 import { fetchTopicRows } from '../dashboard/api'
+import { fetchStudies } from '../revision/studies'
+import type { Study } from '../revision/schedule'
 import type { RevisionRow, TopicRow } from '../dashboard/aggregate'
 import type { Block, TaskType } from './engine'
 import type { ExamMeta } from './inputs'
@@ -21,7 +23,8 @@ export interface PlannerData {
   rows: TopicRow[]; exams: ExamMeta[]; revisions: RevisionRow[]
   sessions: { topic_id: string | null; started_at: string; duration_seconds: number | null }[]
   missed: { topic_id: string | null }[]; tasks: TaskRow[]
-  settings: { dailyMinutes: number; availability: number[] | null; blocks: Block[] }
+  studies: Study[]
+  settings: { dailyMinutes: number; availability: number[] | null; blocks: Block[]; intervals: number[] }
 }
 
 async function list<T>(p: PromiseLike<{ data: unknown; error: unknown }>): Promise<T[]> {
@@ -37,17 +40,17 @@ const day = (d: Date) => format(d, 'yyyy-MM-dd')
 
 export async function loadPlanner(): Promise<PlannerData> {
   const now = new Date()
-  const [rows, exams, revisions, sessions, missed, tasks, settings] = await Promise.all([
-    fetchTopicRows(),
+  const [rows, studies, exams, revisions, sessions, missed, tasks, settings] = await Promise.all([
+    fetchTopicRows(), fetchStudies(),
     list<ExamMeta>(db().from('exam_profiles').select('id,name,name_hi,exam_date,priority').order('created_at')),
     list<RevisionRow>(db().from('revision_records').select('topic_id,revised_at,next_due_on,syllabus_topics(title,title_hi)').order('revised_at', { ascending: false }).limit(1000)),
     list<PlannerData['sessions'][number]>(db().from('study_sessions').select('topic_id,started_at,duration_seconds').gte('started_at', subDays(now, 60).toISOString()).limit(1000)),
     list<PlannerData['missed'][number]>(db().from('study_tasks').select('topic_id').eq('status', 'missed').limit(1000)),
     list<TaskRow>(db().from('study_tasks').select('id,topic_id,task_type,planned_for,planned_minutes,status,reason,origin,time_block,reschedule_count,syllabus_topics(title,title_hi)').gte('planned_for', day(subDays(now, 14))).lte('planned_for', day(addDays(now, 14))).order('planned_for').order('created_at')),
-    list<{ daily_study_minutes: number; availability_minutes: number[] | null; preferred_blocks: Block[] }>(db().from('user_settings').select('daily_study_minutes,availability_minutes,preferred_blocks').limit(1)),
+    list<{ daily_study_minutes: number; availability_minutes: number[] | null; preferred_blocks: Block[]; revision_intervals: number[] | null }>(db().from('user_settings').select('daily_study_minutes,availability_minutes,preferred_blocks,revision_intervals').limit(1)),
   ])
   const s = settings[0]
-  return { rows, exams, revisions, sessions, missed, tasks, settings: { dailyMinutes: s?.daily_study_minutes ?? 240, availability: s?.availability_minutes ?? null, blocks: s?.preferred_blocks ?? [] } }
+  return { rows, studies, exams, revisions, sessions, missed, tasks, settings: { dailyMinutes: s?.daily_study_minutes ?? 240, availability: s?.availability_minutes ?? null, blocks: s?.preferred_blocks ?? [], intervals: s?.revision_intervals?.length ? s.revision_intervals : [1, 3, 7, 15, 30] } }
 }
 
 /** Saving a plan replaces only unfinished planner tasks on those dates. Done, missed and manual tasks stay as history. */
